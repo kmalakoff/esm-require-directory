@@ -1,5 +1,4 @@
-import { stringEndsWith } from '../compat.ts';
-import type { Module, RequireEntry, RequireOptions, RequireResult } from '../types.ts';
+import type { Module, RequireEntry, RequireOptionsInternal, RequireResult } from '../types.ts';
 import fileName from './fileName.ts';
 import filePath from './filePath.ts';
 
@@ -13,9 +12,9 @@ function setResult(results: RequireResult, key: string, module: unknown) {
   } else dict[key] = module;
 }
 
-export default function addResult(results: RequireResult, entry: RequireEntry, options: RequireOptions, module: Module) {
+export default function addResult(results: RequireResult, entry: RequireEntry, options: RequireOptionsInternal, module: Module) {
   // esm module so extract default by default unless asked not to
-  if (stringEndsWith(entry.basename, '.mjs')) {
+  if (options.esm) {
     if (options.default === undefined || options.default) {
       // check default
       if (module.default === undefined) return; // no default

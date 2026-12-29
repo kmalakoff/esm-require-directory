@@ -20,6 +20,7 @@ export type RequireCallback = (err?: Error | null, resolved?: RequireResult) => 
 export type SettingsCallback = (err?: Error | null, resolved?: unknown) => void;
 export interface RequireSettings {
   extensions?: string[];
+  esm?: boolean;
   loader: (fullPath: string, callback: SettingsCallback) => void;
 }
 

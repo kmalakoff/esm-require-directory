@@ -5,7 +5,7 @@ export type * from './types.ts';
 
 import loader from './esm/importFile.ts';
 
-const settings: RequireSettings = { extensions: ['.mjs'], loader };
+const settings: RequireSettings = { extensions: ['.mjs'], esm: true, loader };
 
 export default function requireDirectory(directory: string, callback: RequireCallback): void;
 export default function requireDirectory(directory: string, options: RequireOptions, callback: RequireCallback): void;

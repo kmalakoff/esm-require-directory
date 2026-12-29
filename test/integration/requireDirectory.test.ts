@@ -8,6 +8,7 @@ import url from 'url';
 const __dirname = path.dirname(typeof __filename !== 'undefined' ? __filename : url.fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(__dirname, '..', 'data', 'directory');
 const isModule = typeof __filename === 'undefined';
+const ENTRY_EXTENSIONS = isModule ? ['.mjs'] : ['.js']; // the CJS entry loads .js; it cannot require .mjs
 
 describe('default', () => {
   (() => {
@@ -170,23 +171,23 @@ describe('extensions', () => {
     }
   });
 
-  it("extensions: ['.mjs'], recursive: false, paths: true", async () => {
-    const results = await importDirectory(DATA_DIR, { extensions: ['.mjs'], recursive: false, paths: true });
+  it('extensions: ENTRY_EXTENSIONS, recursive: false, paths: true', async () => {
+    const results = await importDirectory(DATA_DIR, { extensions: ENTRY_EXTENSIONS, recursive: false, paths: true });
     assert.equal(size(results), isModule ? 1 : 2);
   });
 
-  it("extensions: ['.mjs'], recursive: true, paths: true", async () => {
-    const results = await importDirectory(DATA_DIR, { extensions: ['.mjs'], recursive: true, paths: true });
+  it('extensions: ENTRY_EXTENSIONS, recursive: true, paths: true', async () => {
+    const results = await importDirectory(DATA_DIR, { extensions: ENTRY_EXTENSIONS, recursive: true, paths: true });
     assert.equal(size(results), isModule ? 5 : 10);
   });
 
-  it("extensions: ['.mjs'], recursive: false, paths: true, default: false", async () => {
-    const results = await importDirectory(DATA_DIR, { extensions: ['.mjs'], recursive: false, paths: true, default: false });
+  it('extensions: ENTRY_EXTENSIONS, recursive: false, paths: true, default: false', async () => {
+    const results = await importDirectory(DATA_DIR, { extensions: ENTRY_EXTENSIONS, recursive: false, paths: true, default: false });
     assert.equal(size(results), 2);
   });
 
-  it("extensions: ['.mjs'], recursive: false, paths: true, default: true", async () => {
-    const results = await importDirectory(DATA_DIR, { extensions: ['.mjs'], recursive: true, paths: true, default: false });
+  it('extensions: ENTRY_EXTENSIONS, recursive: false, paths: true, default: true', async () => {
+    const results = await importDirectory(DATA_DIR, { extensions: ENTRY_EXTENSIONS, recursive: true, paths: true, default: false });
     assert.equal(size(results), 10);
   });
 });
@@ -310,18 +311,18 @@ describe('paths', () => {
     });
   })();
 
-  it("extensions: ['.mjs'], recursive: false, paths: true", async () => {
+  it('extensions: ENTRY_EXTENSIONS, recursive: false, paths: true', async () => {
     const results = await importDirectory(DATA_DIR, {
-      extensions: ['.mjs'],
+      extensions: ENTRY_EXTENSIONS,
       recursive: false,
       paths: true,
     });
     assert.equal(size(results), isModule ? 1 : 2);
   });
 
-  it("extensions: ['.mjs'], recursive: true, paths: true", async () => {
+  it('extensions: ENTRY_EXTENSIONS, recursive: true, paths: true', async () => {
     const results = await importDirectory(DATA_DIR, {
-      extensions: ['.mjs'],
+      extensions: ENTRY_EXTENSIONS,
       recursive: true,
       paths: true,
     });
@@ -330,7 +331,7 @@ describe('paths', () => {
 
   it("extensions: ['.mjs'], recursive: false, default: false, paths: true", async () => {
     const results = await importDirectory(DATA_DIR, {
-      extensions: ['.mjs'],
+      extensions: ENTRY_EXTENSIONS,
       recursive: false,
       default: false,
       paths: true,
@@ -340,7 +341,7 @@ describe('paths', () => {
 
   it("extensions: ['.mjs'], recursive: true, default: false, paths: true", async () => {
     const results = await importDirectory(DATA_DIR, {
-      extensions: ['.mjs'],
+      extensions: ENTRY_EXTENSIONS,
       recursive: true,
       default: false,
       paths: true,
