@@ -4,8 +4,8 @@ import path from 'path';
 
 import type { RequireCallback, RequireOptionsInternal } from '../types.ts';
 
-import addResult from './addResult.ts';
-import requireIndex, { type Callback } from './requireIndex.ts';
+import addResult from './add-result.ts';
+import requireIndex, { type Callback } from './require-index.ts';
 
 export default function walk(directory: string, options: RequireOptionsInternal, callback: RequireCallback): void {
   const results = options.paths || options.filename ? ({} as Record<string, unknown>) : ([] as unknown[]);

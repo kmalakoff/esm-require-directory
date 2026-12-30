@@ -1,6 +1,6 @@
 import type { Module, RequireEntry, RequireOptionsInternal, RequireResult } from '../types.ts';
-import fileName from './fileName.ts';
-import filePath from './filePath.ts';
+import fileName from './file-name.ts';
+import filePath from './file-path.ts';
 
 const isArray = Array.isArray || ((x: unknown) => Object.prototype.toString.call(x) === '[object Array]');
 

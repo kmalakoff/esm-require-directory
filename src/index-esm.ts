@@ -3,7 +3,7 @@ import worker from './worker.ts';
 
 export type * from './types.ts';
 
-import loader from './esm/importFile.ts';
+import loader from './esm/import-file.ts';
 
 const settings: RequireSettings = { extensions: ['.mjs'], esm: true, loader };
 

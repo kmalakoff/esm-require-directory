@@ -3,7 +3,7 @@ import worker from './worker.ts';
 
 export type * from './types.ts';
 
-import loader from './cjs/requireFile.ts';
+import loader from './cjs/require-file.ts';
 
 const settings: RequireSettings = { extensions: ['.js', '.cjs'], loader };
 
